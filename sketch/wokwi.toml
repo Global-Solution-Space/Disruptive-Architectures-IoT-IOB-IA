@@ -1,0 +1,16 @@
+[wokwi]
+version = 1
+elf = "build/esp32.esp32.esp32doit-devkit-v1/sketch.ino.elf"
+firmware = "build/esp32.esp32.esp32doit-devkit-v1/sketch.ino.bin"
+
+[[wifi]]
+ssid     = "Wokwi-GUEST"
+password = ""
+internet = true
+channel  = 6
+
+# Port Forward: http://127.0.0.2:8180 → porta 80 do ESP32 simulado
+# Acesse o WebServer/dashboard em http://127.0.0.2:8180 durante a simulação
+[[net.forward]]
+from = "127.0.0.2:8180"
+to   = "target:80"
