@@ -1,10 +1,10 @@
-# Terra Nova IoT - Estacao de Telemetria Agricola
+# Terra Nova IoT - Estação de Telemetria Agrícola
 
 > Global Solution FIAP 2026/1 - Disruptive Architectures: IoT, IoB & Generative IA
 
-Prototipo autonomo de Internet das Coisas para monitoramento climatologico e hidrico em ambiente agricola. O projeto roda sozinho no ESP32, simulado no Wokwi, com leitura de sensores, controle de atuadores, display OLED e dashboard web embarcado no proprio firmware.
+Protótipo autônomo de Internet das Coisas para monitoramento climatológico e hídrico em ambiente agrícola. O projeto roda em um ESP32 simulado no Wokwi, com leitura de sensores, controle local, atuadores RGB, display OLED, Wi-Fi, API REST e dashboard web servido pelo próprio firmware.
 
-Este modulo nao depende de aplicativo mobile, backend externo, banco de dados, cloud ou outro sistema. Toda a logica de controle acontece localmente no ESP32.
+O módulo é independente: não depende de aplicativo mobile, backend externo, banco de dados, cloud ou broker MQTT. Toda a lógica de telemetria, controle e visualização acontece localmente no ESP32.
 
 ---
 
@@ -12,8 +12,8 @@ Este modulo nao depende de aplicativo mobile, backend externo, banco de dados, c
 
 | Recurso | Link |
 | --- | --- |
-| Repositorio GitHub | [Link Repositório](https://github.com/Global-Solution-Space/Disruptive-Architectures-IoT-IOB-IA) |
-| Video de apresentacao | [Link Vídeo](https://www.youtube.com/watch?v=dQw4w9WgXcQ) |
+| Repositório GitHub | [Global-Solution-Space/Disruptive-Architectures-IoT-IOB-IA](https://github.com/Global-Solution-Space/Disruptive-Architectures-IoT-IOB-IA) |
+| Vídeo de apresentação | [Link Vídeo](https://www.youtube.com/watch?v=dQw4w9WgXcQ) |
 
 ---
 
@@ -24,105 +24,113 @@ Este modulo nao depende de aplicativo mobile, backend externo, banco de dados, c
 | Enzo Okuizumi | 561432 | 2TDSPG | [EnzoOkuizumiFiap](https://github.com/EnzoOkuizumiFiap) | [Enzo Okuizumi](https://www.linkedin.com/in/enzo-okuizumi-b60292256/) |
 | Lucas Barros Gouveia | 566422 | 2TDSPG | [LuzBGouveia](https://github.com/LuzBGouveia) | [Lucas Barros Gouveia](https://www.linkedin.com/in/lucas-barros-gouveia-09b147355/) |
 | Milton Marcelino | 564836 | 2TDSPG | [MiltonMarcelino](https://github.com/MiltonMarcelino) | [Milton Marcelino](http://linkedin.com/in/milton-marcelino-250298142) |
-| Luna de Carvalho Guimaraes | 562290 | 2TDSPG | [lunaguima](https://github.com/lunaguima) | [Luna M. Guimaraes](https://www.linkedin.com/in/luna-m-guimar%C3%A3es-1850ab173/) |
+| Luna de Carvalho Guimarães | 562290 | 2TDSPG | [lunaguima](https://github.com/lunaguima) | [Luna M. Guimarães](https://www.linkedin.com/in/luna-m-guimar%C3%A3es-1850ab173/) |
 | Gustavo Okada | 563428 | 2TDSPG | [Gdev3356](https://github.com/Gdev3356) | [Gustavo Okada](https://www.linkedin.com/in/gustavo-okada-53a3b8359/) |
 
-
 ---
 
-## Objetivo da Solucao
+## Objetivo da Solução
 
-O Terra Nova IoT simula uma estacao de borda capaz de:
+O Terra Nova IoT simula uma estação de borda capaz de:
 
 - Ler temperatura e umidade do ar com DHT22.
-- Simular a umidade do solo periodicamente no proprio firmware, com faixa de 0% a 150%.
-- Usar o potenciometro como intensidade manual da bomba de irrigacao.
-- Considerar a faixa de 45% a 55% como ponto ideal de irrigacao para manter o solo estavel.
-- Separar os LEDs: o LED de irrigacao mostra o estado do solo e o LED TEMP mostra o estado da temperatura.
-- Mostrar dados locais no display OLED.
-- Servir um dashboard web diretamente pelo ESP32 para acompanhar e controlar o proprio dispositivo.
+- Simular umidade do solo no firmware, com faixa de 0% a 150%.
+- Usar o potenciômetro como intensidade manual da bomba de irrigação.
+- Considerar a faixa de 45% a 55% como ponto ideal de irrigação.
+- Separar os LEDs por domínio:
+  - LED Irrigação: estado do solo.
+  - LED TEMP: estado da temperatura.
+- Exibir telemetria, atuadores e rede em OLED local.
+- Servir dashboard web e API REST pelo próprio ESP32.
 
 ---
 
-## Hardware e Simulacao
+## Hardware e Pinagem
 
-| Componente | Tipo | Funcao |
+| Componente | Tipo | Função |
 | --- | --- | --- |
-| ESP32 DevKit-C V4 | Microcontrolador | Processamento, Wi-Fi e WebServer local |
+| ESP32 DevKit-C V4 | Microcontrolador | Processamento, Wi-Fi e WebServer |
 | DHT22 | Entrada 1 | Temperatura e umidade do ar |
-| Potenciometro | Entrada 2 | Comando manual da bomba de irrigacao |
-| Push Button | Controle local | Alterna paginas do OLED |
-| RGB LED Irrigacao | Saida 1 | Indica estado do solo |
-| RGB LED TEMP | Saida 2 | Indica estado da temperatura |
-| OLED SSD1306 I2C 128x64 | Interface local | Exibe telemetria, atuadores, rede e alerta |
+| Potenciômetro | Entrada 2 | Intensidade manual da bomba |
+| Push Button | Entrada extra | Alterna páginas do OLED |
+| RGB LED Irrigação | Saída 1 | Estado do solo |
+| RGB LED TEMP | Saída 2 | Estado da temperatura |
+| OLED SSD1306 I2C 128x64 | Interface local | Telemetria e status |
 
-### Pinagem
-
-| Pino ESP32 | Componente | Descricao |
+| Pino ESP32 | Componente | Descrição |
 | --- | --- | --- |
 | GPIO 23 | DHT22 DATA | Temperatura e umidade do ar |
-| GPIO 35 | Potenciometro SIG | Comando manual da bomba |
-| GPIO 16 | Push Button | Alterna paginas do OLED com `INPUT_PULLUP` |
-| GPIO 12 | RGB Irrigacao R | Canal vermelho |
-| GPIO 14 | RGB Irrigacao G | Canal verde |
-| GPIO 27 | RGB Irrigacao B | Canal azul |
+| GPIO 35 | Potenciômetro SIG | Intensidade da bomba |
+| GPIO 16 | Push Button | Alterna páginas do OLED com `INPUT_PULLUP` |
+| GPIO 12 | RGB Irrigação R | Canal vermelho |
+| GPIO 14 | RGB Irrigação G | Canal verde |
+| GPIO 27 | RGB Irrigação B | Canal azul |
 | GPIO 26 | RGB TEMP R | Canal vermelho |
 | GPIO 25 | RGB TEMP G | Canal verde |
 | GPIO 33 | RGB TEMP B | Canal azul |
 | GPIO 5 | OLED SDA | I2C Data |
 | GPIO 17 | OLED SCL | I2C Clock |
 
-Os LEDs RGB do diagrama estao configurados como catodo comum. Portanto, no firmware, `HIGH` liga o canal e `LOW` desliga.
 
 ---
 
-## Logica de Controle Local
+## Lógica Local
 
-O controle e autonomo e roda diretamente no ESP32.
+### Irrigação e solo
 
-### Irrigacao
+O potenciômetro representa a intensidade manual da bomba. A umidade do solo não vem do potenciômetro; ela é simulada pelo firmware a cada 10 segundos.
 
-| Condicao | Acao |
+| Potenciômetro | Efeito |
 | --- | --- |
-| Potenciometro `0%` | Bomba desligada e solo perde umidade |
-| Potenciometro entre `1%` e `44%` | Bomba ligada, mas irrigacao insuficiente; solo ainda tende a perder umidade |
-| Potenciometro entre `45%` e `55%` | Faixa ideal; solo tende a ficar estavel |
-| Potenciometro entre `56%` e `100%` | Bomba ligada com excesso progressivo; solo ganha umidade |
+| `0%` | Bomba desligada; solo perde umidade |
+| `1%` a `44%` | Bomba ligada, mas irrigação insuficiente; solo ainda tende a secar |
+| `45%` a `55%` | Faixa ideal; solo tende a ficar estável |
+| `56%` a `100%` | Irrigação forte; solo ganha umidade |
 
-A umidade do solo nao vem mais do potenciometro. Ela e simulada pelo firmware a cada 10 segundos de acordo com a intensidade da bomba: abaixo de 45% a irrigacao e fraca, entre 45% e 55% fica equilibrada e acima de 55% passa a aumentar a umidade. Se a irrigacao continuar forte por tempo demais, o solo pode ultrapassar 100% e chegar ate 150%, indicando excesso de agua.
+Se a irrigação ficar forte por tempo demais, o solo pode ultrapassar 100% e chegar a 150%, representando excesso de água.
 
-No LED RGB de irrigacao, o foco e o estado do solo:
+### LED Irrigação
 
-| Estado | LED |
+| Estado do solo | LED |
 | --- | --- |
-| Solo abaixo do minimo | Vermelho ligado |
-| Solo dentro da faixa ideal | Verde ligado |
-| Solo acima do maximo | Azul ligado |
+| Abaixo do mínimo | Vermelho |
+| Dentro da faixa ideal | Verde |
+| Acima do máximo | Azul |
 
-### Temperatura
+### Temperatura e LED TEMP
 
-| Condicao | Mensagem |
+| Condição | Mensagem |
 | --- | --- |
 | `temperature > temp_max_threshold` | `CRITICO: TEMP ALTA!` |
 | `temperature < temp_min_threshold` | `CRITICO: TEMP BAIXA!` |
 | Temperatura dentro da faixa | `Temp OK` |
 
-No LED RGB TEMP:
-
-| Estado | LED |
+| Estado da temperatura | LED TEMP |
 | --- | --- |
-| Temperatura acima do maximo | Vermelho ligado |
-| Temperatura abaixo do minimo | Azul ligado |
-| Temperatura dentro da faixa | Verde ligado |
-| Modo `OFF` pelo dashboard | LED apagado |
+| Acima do máximo | Vermelho |
+| Abaixo do mínimo | Azul |
+| Dentro da faixa ideal | Verde |
+| Modo `OFF` pelo dashboard | Apagado |
 
 ---
 
-## Display OLED
+## Imagens do Projeto
 
-O botao fisico alterna entre 3 paginas:
+### Estrutura Wokwi
 
-**Pagina 1 - Telemetria**
+![Estrutura Wokwi](./docs/estrutura-wokwi.png)
+
+### Tela Web
+
+![Tela Web](./docs/tela-web.png)
+
+---
+
+## OLED Local
+
+O botão físico alterna entre 3 páginas:
+
+**Página 1 - Telemetria**
 
 ```txt
 == TERRA NOVA IoT ==
@@ -130,28 +138,28 @@ O botao fisico alterna entre 3 paginas:
 27.3C
 65%Ar
 Solo: 42.8%
-Bomba: 0%
+Bomba: 50%
 ```
 
-**Pagina 2 - Atuadores**
+**Página 2 - Atuadores**
 
 ```txt
 == ATUADORES ==
 
-Bomba : DESLIG.
+Bomba : LIGADA
 Modo  : MANUAL
-Pot   : 0%
+Pot   : 50%
 
 Temp  : OK
 Modo  : AUTO
 ```
 
-**Pagina 3 - Rede e Alerta**
+**Página 3 - Rede e alerta**
 
 ```txt
 == REDE & ALERTA ==
 
-192.168.1.50
+10.13.37.2
 Port: 80
 
 Status: OK
@@ -159,41 +167,122 @@ Status: OK
 
 ---
 
-## Dashboard Web Embarcado
+## Dashboard Web
 
-O dashboard e servido pelo proprio ESP32 em `GET /`. Ele nao e um frontend separado do projeto e nao integra com outro sistema.
+O dashboard é servido pelo próprio ESP32 em:
 
-Funcionalidades:
+```txt
+GET /
+```
 
-| Recurso | Descricao |
+No Wokwi, use o port forwarding local:
+
+```txt
+http://127.0.0.2:8180/
+```
+
+Funcionalidades principais:
+
+| Recurso | Descrição |
 | --- | --- |
 | Cards de telemetria | Temperatura, umidade do ar e umidade do solo |
-| Grafico | Historico suavizado de temperatura e solo, atualizado a cada 10s |
-| Alertas | Banner visual quando `alert_active` esta ativo |
-| Atuadores | Bomba por intensidade no potenciometro e LED TEMP em `AUTO`, `ON` e `OFF` |
-| Limiares | Ajuste de faixas minima e maxima de temperatura e solo |
-| OLED | Troca remota da pagina exibida no display |
-| Logs | Ultimos eventos registrados pelo ESP32 |
+| Gráfico | Histórico de temperatura e solo, com amostras a cada 10s |
+| Banner de alerta | Mostra `alert_message` quando há alerta ativo |
+| Atuadores | Status da bomba e controle do LED TEMP |
+| Limiares | Ajuste de faixas mínima e máxima de temperatura e solo |
+| OLED | Troca remota da página exibida |
+| Logs | Últimos eventos registrados no ESP32 |
 
-### Endpoints locais
+---
 
-Os endpoints abaixo sao usados pelo dashboard embarcado:
+## API REST
 
-| Metodo | Rota | Uso |
-| --- | --- | --- |
-| `GET` | `/` | Serve o dashboard HTML |
-| `GET` | `/api/status` | Retorna telemetria e estado atual |
-| `POST` | `/api/config` | Atualiza limiares, modo do LED TEMP e pagina OLED |
-| `POST` | `/api/actuators` | Controle alternativo do LED TEMP |
+Durante a simulação no Wokwi, use esta base URL no navegador ou Postman:
 
-Esses endpoints sao parte do proprio dispositivo. Nao ha integracao planejada com app, backend, banco de dados ou cloud.
+```txt
+http://127.0.0.2:8180
+```
+
+Não use o IP interno impresso pelo ESP32, como `10.13.37.2`, porque ele pertence à rede simulada do Wokwi. Para o computador local, o acesso correto é pelo encaminhamento `127.0.0.2:8180`.
+
+### `GET /api/status`
+
+Retorna telemetria, estado dos atuadores, limiares e logs.
+
+```txt
+GET http://127.0.0.2:8180/api/status
+```
+
+Campos principais da resposta:
+
+| Campo | Descrição |
+| --- | --- |
+| `temperature` | Temperatura do ar em graus Celsius |
+| `humidity` | Umidade relativa do ar em porcentagem |
+| `moisture` | Umidade do solo simulada, de 0% a 150% |
+| `pump_command` | Intensidade da bomba lida no potenciômetro |
+| `irrigation_active` | `true` quando a bomba está ligada |
+| `soil_alert_active` | `true` quando o solo está fora da faixa |
+| `temp_alert_active` | `true` quando a temperatura está fora da faixa ou forçada |
+| `alert_message` | Mensagem consolidada de alerta |
+| `logs` | Últimos eventos registrados |
+
+### `POST /api/config`
+
+Atualiza limiares, modo do LED TEMP e página do OLED.
+
+```txt
+POST http://127.0.0.2:8180/api/config
+Content-Type: application/json
+```
+
+Exemplo de body:
+
+```json
+{
+  "temp_min_threshold": 5,
+  "temp_max_threshold": 35,
+  "moisture_min_threshold": 30,
+  "moisture_max_threshold": 85,
+  "alert_mode": "AUTO",
+  "oled_page": 0
+}
+```
+
+Valores aceitos:
+
+| Campo | Valores |
+| --- | --- |
+| `temp_min_threshold` | -10 a 80 |
+| `temp_max_threshold` | -10 a 80 |
+| `moisture_min_threshold` | 0 a 150 |
+| `moisture_max_threshold` | 0 a 150 |
+| `alert_mode` | `AUTO`, `ON`, `OFF` |
+| `oled_page` | `0`, `1`, `2` |
+
+### `POST /api/actuators`
+
+Controle alternativo do LED TEMP. A bomba não é controlada por API; ela depende do potenciômetro.
+
+```txt
+POST http://127.0.0.2:8180/api/actuators
+Content-Type: application/json
+```
+
+Exemplo de body:
+
+```json
+{
+  "alert": "AUTO"
+}
+```
 
 ---
 
 ## Como Executar no Wokwi
 
 1. Abra o projeto no Wokwi.
-2. Confira os arquivos:
+2. Confira os arquivos do sketch:
    - `sketch.ino`
    - `html_page.h`
    - `diagram.json`
@@ -201,25 +290,39 @@ Esses endpoints sao parte do proprio dispositivo. Nao ha integracao planejada co
    - `wokwi.toml`
 3. Clique em **Play**.
 4. Aguarde o ESP32 conectar ao `Wokwi-GUEST`.
-5. Use a URL encaminhada pelo Wokwi para abrir o dashboard local do ESP32.
+5. Acesse:
 
-Durante a simulacao:
+```txt
+http://127.0.0.2:8180/
+```
 
-- Gire o potenciometro para comandar a intensidade da bomba manualmente.
-- Use a faixa de 45% a 55% como referencia ideal; abaixo disso o solo tende a secar, acima disso tende a ganhar umidade.
-- Observe a umidade do solo variar a cada 10 segundos e chegar ate 150% quando ha excesso de irrigacao.
-- Edite temperatura e umidade no DHT22 pelos controles do Wokwi.
-- Use o botao fisico para alternar o OLED.
-- Use o dashboard para controlar modos e limiares.
+Para testar no Postman:
+
+```txt
+GET http://127.0.0.2:8180/api/status
+```
+
+Durante a simulação:
+
+- Gire o potenciômetro para comandar a intensidade da bomba.
+- Use 45% a 55% como faixa ideal.
+- Abaixo de 45%, o solo tende a secar.
+- Acima de 55%, o solo tende a ganhar umidade.
+- Edite temperatura e umidade do ar no DHT22 pelos controles do Wokwi.
+- Use o botão físico para alternar o OLED.
+- Use o dashboard para configurar limiares, LED TEMP e página OLED.
 
 ---
 
-## Estrutura do Repositorio
+## Estrutura do Repositório
 
 ```txt
 Disruptive-Architectures-IoT-IOB-IA/
 ├── README.md
 ├── .gitignore
+├── docs/
+|   ├── estrutura-wokwi.png
+|   └── tela-web.png
 └── sketch/
     ├── sketch.ino
     ├── html_page.h
@@ -234,20 +337,9 @@ Disruptive-Architectures-IoT-IOB-IA/
 
 | Biblioteca | Uso |
 | --- | --- |
-| `WiFi.h` | Conexao Wi-Fi no ESP32 |
+| `WiFi.h` | Conexão Wi-Fi no ESP32 |
 | `WebServer.h` | Servidor HTTP local |
 | `ArduinoJson` | JSON dos endpoints locais |
 | `DHT sensor library` | Leitura do DHT22 |
-| `Adafruit GFX Library` | Base grafica do OLED |
+| `Adafruit GFX Library` | Base gráfica do OLED |
 | `Adafruit SSD1306` | Controle do display OLED |
-
-
---- 
-
-## Imagens do Projeto Rodando!!
-
-### Estrutura Wokwi
-![Imagem 01](./docs/estrutura-wokwi.png)
-
-### Tela Web
-![Imagem 01](./docs/tela-web.png)
