@@ -1,0 +1,32 @@
+# Arduino / Wokwi build output
+sketch/build/
+build/
+*.bin
+*.elf
+*.map
+*.hex
+*.eep
+*.lst
+*.sym
+
+# Arduino temporary files
+*.ino.cpp
+*.partitions.bin
+*.merged.bin
+*.bootloader.bin
+
+# Local editor / IntelliSense settings
+.vscode/
+.vs/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
