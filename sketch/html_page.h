@@ -60,7 +60,7 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
             <i class="fa-solid fa-temperature-high text-xl"></i>
           </div>
         </div>
-        <div class="mt-4 text-xs text-slate-400">Limiar: <span id="txt-limiar-temp" class="text-slate-300 font-semibold">---</span></div>
+        <div class="mt-4 text-xs text-slate-400">Faixa: <span id="txt-limiar-temp" class="text-slate-300 font-semibold">---</span></div>
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-amber-500"></div>
       </div>
       <div class="bg-slate-900/40 border border-slate-800 p-6 rounded-2xl relative overflow-hidden hover:border-slate-700">
@@ -86,7 +86,7 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
             <i class="fa-solid fa-water text-xl"></i>
           </div>
         </div>
-        <div class="mt-4 text-xs text-slate-400">Status: <span id="txt-status-hidrico" class="text-slate-400">Lendo...</span></div>
+        <div class="mt-4 text-xs text-slate-400">Solo simulado: <span id="txt-status-hidrico" class="text-slate-400">Lendo...</span></div>
         <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
       </div>
     </div>
@@ -118,18 +118,15 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-slate-900/50 border border-slate-800 p-5 rounded-xl">
             <div class="flex justify-between items-center">
-              <div><h4 class="font-semibold">Bomba (Irrigacao)</h4><p class="text-xs text-slate-400 mt-1">RGB Azul</p></div>
+              <div><h4 class="font-semibold">Bomba (Irrigacao)</h4><p class="text-xs text-slate-400 mt-1">Intensidade manual</p></div>
               <span id="badge-irrigation" class="px-2 py-1 text-xs font-semibold rounded-md bg-slate-800 text-slate-400">--</span>
             </div>
-            <div class="mt-4 grid grid-cols-3 gap-2">
-              <button onclick="setActuatorMode('irrigation','AUTO')" id="btn-irr-auto" class="px-2 py-1.5 text-xs font-medium rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition">AUTO</button>
-              <button onclick="setActuatorMode('irrigation','ON')" id="btn-irr-on" class="px-2 py-1.5 text-xs font-medium rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition">LIGAR</button>
-              <button onclick="setActuatorMode('irrigation','OFF')" id="btn-irr-off" class="px-2 py-1.5 text-xs font-medium rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition">DESLIGAR</button>
-            </div>
+            <div class="mt-4 text-xs text-slate-400">Bomba: <span id="txt-pump-command" class="text-slate-300 font-semibold">--%</span></div>
+            <div class="mt-2 text-xs text-slate-500">Ideal: 45% a 55%.</div>
           </div>
           <div class="bg-slate-900/50 border border-slate-800 p-5 rounded-xl">
             <div class="flex justify-between items-center">
-              <div><h4 class="font-semibold">Alerta Visual</h4><p class="text-xs text-slate-400 mt-1">RGB Vermelho</p></div>
+              <div><h4 class="font-semibold">LED Temperatura</h4><p class="text-xs text-slate-400 mt-1">RGB Temp</p></div>
               <span id="badge-alert" class="px-2 py-1 text-xs font-semibold rounded-md bg-slate-800 text-slate-400">--</span>
             </div>
             <div class="mt-4 grid grid-cols-3 gap-2">
@@ -148,11 +145,19 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
           <div class="space-y-4">
             <div>
               <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Solo Minimo (%)</label>
-              <input type="number" id="input-soil-threshold" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 w-full" min="0" max="100">
+              <input type="number" id="input-soil-min-threshold" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 w-full" min="0" max="150">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Solo Maximo (%)</label>
+              <input type="number" id="input-soil-max-threshold" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 w-full" min="0" max="150">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Temp Minima (C)</label>
+              <input type="number" id="input-temp-min-threshold" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 w-full" min="-10" max="80">
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Temp Maxima (C)</label>
-              <input type="number" id="input-temp-threshold" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 w-full" min="-10" max="80">
+              <input type="number" id="input-temp-max-threshold" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 w-full" min="-10" max="80">
             </div>
           </div>
         </div>
@@ -193,7 +198,9 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     const el = {
       ip: $('esp-ip'), connBadge: $('connection-badge'), connDot: $('connection-dot'), connText: $('connection-text'),
       temp: $('val-temp'), humidity: $('val-humidity'), moisture: $('val-moisture'), tempLimit: $('txt-limiar-temp'),
-      soilThreshold: $('input-soil-threshold'), tempThreshold: $('input-temp-threshold'), waterStatus: $('txt-status-hidrico'),
+      soilMinThreshold: $('input-soil-min-threshold'), soilMaxThreshold: $('input-soil-max-threshold'),
+      tempMinThreshold: $('input-temp-min-threshold'), tempMaxThreshold: $('input-temp-max-threshold'),
+      waterStatus: $('txt-status-hidrico'), pumpCommand: $('txt-pump-command'),
       alertBox: $('global-alert-box'), alertTitle: $('global-alert-title'), alertDesc: $('global-alert-desc'),
       oledPage: $('txt-oled-page'), log: $('log-console')
     };
@@ -265,7 +272,7 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
         interaction: { intersect: false, mode: 'index' },
         scales: {
           yTemp: { type: 'linear', position: 'left', ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51,65,85,0.22)' } },
-          yMoisture: { type: 'linear', min: 0, max: 100, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#94a3b8' } },
+          yMoisture: { type: 'linear', min: 0, max: 150, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#94a3b8' } },
           x: { ticks: { color: '#94a3b8', maxRotation: 0 }, grid: { color: 'rgba(51,65,85,0.18)' } }
         },
         plugins: { legend: { labels: { color: '#f1f5f9', usePointStyle: true, pointStyle: 'line' } } }
@@ -289,7 +296,8 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
 
     function updateWaterStatus(moisture) {
       let text = 'Seco Extremo', cls = 'text-red-500';
-      if (moisture > 70) { text = 'Solo Umido'; cls = 'text-cyan-500'; }
+      if (moisture > 100) { text = 'Encharcado'; cls = 'text-red-500'; }
+      else if (moisture > 70) { text = 'Solo Umido'; cls = 'text-cyan-500'; }
       else if (moisture >= 40) { text = 'Umidade Ideal'; cls = 'text-emerald-500'; }
       else if (moisture >= 20) { text = 'Moderado'; cls = 'text-amber-500'; }
       el.waterStatus.textContent = text;
@@ -320,10 +328,18 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
       badge.className = isActive
         ? 'px-2 py-1 text-xs font-bold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
         : 'px-2 py-1 text-xs font-bold rounded-md bg-slate-800 text-slate-400 border border-slate-700/50';
-      const pfx = name === 'irrigation' ? 'btn-irr' : 'btn-alr';
       ['AUTO','ON','OFF'].forEach(function(m) {
-        $(pfx + '-' + m.toLowerCase()).className = m === mode ? activeBtn : baseBtn;
+        $('btn-alr-' + m.toLowerCase()).className = m === mode ? activeBtn : baseBtn;
       });
+    }
+
+    function updateIrrigationUI(isActive, command) {
+      const badge = $('badge-irrigation');
+      badge.textContent = isActive ? 'LIGADA' : 'DESLIGADA';
+      badge.className = isActive
+        ? 'px-2 py-1 text-xs font-bold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+        : 'px-2 py-1 text-xs font-bold rounded-md bg-slate-800 text-slate-400 border border-slate-700/50';
+      el.pumpCommand.textContent = fmt(command, 0, '--') + '%';
     }
 
     function updateLogs(logs) {
@@ -349,14 +365,20 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
       setMetric(el.temp, d.temperature, 1, 'C');
       setMetric(el.humidity, d.humidity, 0, '%');
       setMetric(el.moisture, d.moisture, 1, '%');
-      el.tempLimit.textContent = fmt(d.temp_threshold, 1, '---') + ' C';
+      const tempMin = d.temp_min_threshold ?? 5;
+      const tempMax = d.temp_max_threshold ?? d.temp_threshold;
+      const soilMin = d.moisture_min_threshold ?? d.moisture_threshold;
+      const soilMax = d.moisture_max_threshold ?? 85;
+      el.tempLimit.textContent = fmt(tempMin, 1, '---') + ' a ' + fmt(tempMax, 1, '---') + ' C';
       updateOled(d.oled_page);
-      if (document.activeElement !== el.soilThreshold) el.soilThreshold.value = fmt(d.moisture_threshold, 0, '');
-      if (document.activeElement !== el.tempThreshold) el.tempThreshold.value = fmt(d.temp_threshold, 1, '');
+      if (document.activeElement !== el.soilMinThreshold) el.soilMinThreshold.value = fmt(soilMin, 0, '');
+      if (document.activeElement !== el.soilMaxThreshold) el.soilMaxThreshold.value = fmt(soilMax, 0, '');
+      if (document.activeElement !== el.tempMinThreshold) el.tempMinThreshold.value = fmt(tempMin, 1, '');
+      if (document.activeElement !== el.tempMaxThreshold) el.tempMaxThreshold.value = fmt(tempMax, 1, '');
       updateWaterStatus(Number(d.moisture) || 0);
       updateAlert(d);
-      updateActuatorUI('irrigation', !!d.irrigation_active, d.irrigation_mode || 'AUTO');
-      updateActuatorUI('alert', !!d.alert_active, d.alert_mode || 'AUTO');
+      updateIrrigationUI(!!d.irrigation_active, d.pump_command);
+      updateActuatorUI('alert', !!d.temp_alert_active, d.alert_mode || 'AUTO');
       pushChartSample(d, forceChart || chartData.labels.length === 0);
       updateLogs(d.logs);
     }
@@ -414,8 +436,7 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     }
 
     function setActuatorMode(actuator, mode) {
-      const payload = actuator === 'irrigation' ? { irrigation_mode: mode } : { alert_mode: mode };
-      postConfig(payload, 'Modo atualizado: ' + actuator + ' -> ' + mode);
+      postConfig({ alert_mode: mode }, 'Modo do LED temp: ' + mode);
     }
 
     function setOledPage(page) {
@@ -423,13 +444,24 @@ const char DASHBOARD_HTML[] PROGMEM = R"rawliteral(
     }
 
     function saveThresholds() {
-      const moisture = parseFloat(el.soilThreshold.value);
-      const temp = parseFloat(el.tempThreshold.value);
-      if (!Number.isFinite(moisture) || !Number.isFinite(temp)) {
+      const soilMin = parseFloat(el.soilMinThreshold.value);
+      const soilMax = parseFloat(el.soilMaxThreshold.value);
+      const tempMin = parseFloat(el.tempMinThreshold.value);
+      const tempMax = parseFloat(el.tempMaxThreshold.value);
+      if (![soilMin, soilMax, tempMin, tempMax].every(Number.isFinite)) {
         addLocalLog('Preencha os limiares com numeros validos.');
         return;
       }
-      postConfig({ moisture_threshold: moisture, temp_threshold: temp }, 'Configuracoes salvas.');
+      if (soilMin >= soilMax || tempMin >= tempMax) {
+        addLocalLog('O valor minimo precisa ser menor que o maximo.');
+        return;
+      }
+      postConfig({
+        moisture_min_threshold: soilMin,
+        moisture_max_threshold: soilMax,
+        temp_min_threshold: tempMin,
+        temp_max_threshold: tempMax
+      }, 'Configuracoes salvas.');
     }
 
     restartPolling();

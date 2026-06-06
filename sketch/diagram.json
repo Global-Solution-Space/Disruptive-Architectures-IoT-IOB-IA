@@ -88,7 +88,14 @@
       "id": "text2",
       "top": 28.8,
       "left": -192,
-      "attrs": { "text": "LED ALERTA" }
+      "attrs": { "text": "LED TEMP" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": -134.4,
+      "left": -153.6,
+      "attrs": { "text": "BOMBA IRRIGACAO" }
     }
   ],
   "connections": [
