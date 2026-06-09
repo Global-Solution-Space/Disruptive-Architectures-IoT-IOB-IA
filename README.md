@@ -148,7 +148,7 @@ Bomba: 50%
 
 Bomba : LIGADA
 Modo  : MANUAL
-Pot   : 50%
+Potenc: 50%
 
 Temp  : OK
 Modo  : AUTO

@@ -311,7 +311,7 @@ void drawOLED() {
       oled.println("== ATUADORES =="); oled.println();
       oled.print("Bomba : "); oled.println(irrigActive ? "LIGADA " : "DESLIG.");
       oled.println("Modo  : MANUAL");
-      oled.print("Pot   : "); oled.print(pumpCommand, 0); oled.println("%");
+      oled.print("Potenc: "); oled.print(pumpCommand, 0); oled.println("%");
       oled.print("Temp  : "); oled.println(tempAlertActive ? "ALERTA" : "OK");
       oled.print("Modo  : "); oled.println(modeStr(alertMode));
       break;
