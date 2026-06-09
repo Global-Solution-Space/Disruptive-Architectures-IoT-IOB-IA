@@ -13,7 +13,7 @@ O módulo é independente: não depende de aplicativo mobile, backend externo, b
 | Recurso | Link |
 | --- | --- |
 | Repositório GitHub | [Global-Solution-Space/Disruptive-Architectures-IoT-IOB-IA](https://github.com/Global-Solution-Space/Disruptive-Architectures-IoT-IOB-IA) |
-| Vídeo de apresentação | [Link Vídeo](https://www.youtube.com/watch?v=dQw4w9WgXcQ) |
+| Vídeo de apresentação | [Link Vídeo](https://www.youtube.com/watch?v=MfgiJDWYwns) |
 
 ---
 
